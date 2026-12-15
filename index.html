@@ -122,7 +122,7 @@
     transition:visibility 0s linear .38s}
   .card:not(.flipped) .face.back{visibility:hidden}
   .card.flipped .face.front{visibility:hidden}
-  .face.front canvas{width:100%;height:100%;display:block;image-rendering:pixelated;border-radius:1px}
+  .face.front canvas{width:100%;height:100%;display:block;border-radius:1px}
   .face.back{transform:rotateY(180deg);background:var(--paper);color:var(--paper-ink);
     padding:30px 30px 24px;display:flex;flex-direction:column;
     font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif}
@@ -160,7 +160,7 @@
   .thumb{width:47px;height:59px;padding:0;border:2px solid transparent;border-radius:7px;
     overflow:hidden;background:var(--ghost);cursor:pointer;box-shadow:0 3px 10px rgba(52,66,78,.18);
     transition:transform .2s,border-color .2s}
-  .thumb img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
   .thumb:hover{transform:translateY(-2px)}
   .thumb.active{border-color:var(--ink)}
   .thumb.upload{display:grid;place-items:center;font-size:22px;color:var(--ink-soft);
@@ -222,11 +222,11 @@
   .pill:active{transform:translateY(1px) scale(.985)}
   .ghost{cursor:pointer;background:var(--ghost);color:var(--ink);
     border:1px solid var(--ghost-border);border-radius:999px;padding:12px 22px;min-height:48px;
-    font-size:14px;letter-spacing:.16em;backdrop-filter:blur(6px);transition:transform .18s}
+    font-size:14px;letter-spacing:.16em;transition:transform .18s}
   .ghost:hover{transform:translateY(-1px)}
   .flip-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--ghost-border);
     background:var(--ghost);color:var(--ink);cursor:pointer;display:grid;place-items:center;
-    backdrop-filter:blur(6px);transition:transform .3s}
+    transition:transform .3s}
   .flip-btn:hover{transform:rotate(-14deg)}
   .flip-btn svg{width:21px;height:21px}
   button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -243,8 +243,8 @@
   body[data-state="done"] .controls button{pointer-events:auto}
   body[data-state="assembling"] .hint,
   body[data-state="done"] .hint{max-width:min(92vw,560px);padding:7px 16px;
-    border-radius:999px;background:rgba(8,16,28,.48);color:#eef2f0;
-    letter-spacing:.08em;line-height:1.55;backdrop-filter:blur(8px);
+    border-radius:999px;background:rgba(8,16,28,.62);color:#eef2f0;
+    letter-spacing:.08em;line-height:1.55;
     box-shadow:0 6px 18px rgba(2,8,18,.28)}
   body[data-state="assembling"] .btn-row,
   body[data-state="done"] .btn-row{min-height:0}
@@ -253,8 +253,8 @@
   body[data-state="done"] #saveBtn,
   body[data-state="done"] #againBtn{position:fixed;left:14px;z-index:11;
     min-height:42px;padding:9px 16px;font-size:14px;letter-spacing:.1em;
-    background:rgba(8,16,28,.45);color:#f5f2ea;
-    border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);
+    background:rgba(8,16,28,.62);color:#f5f2ea;
+    border:1px solid rgba(255,255,255,.28);
     box-shadow:0 8px 20px rgba(2,8,18,.3)}
   body[data-state="done"] #shareBtn{top:calc(12px + env(safe-area-inset-top,0px));
     font-family:ui-monospace,Menlo,monospace}
@@ -262,7 +262,7 @@
   body[data-state="done"] #saveBtn{top:calc(64px + env(safe-area-inset-top,0px))}
   body[data-state="done"] #againBtn{top:calc(116px + env(safe-area-inset-top,0px))}
   body[data-state="assembling"] .sound-btn,
-  body[data-state="done"] .sound-btn{background:rgba(8,16,28,.45);
+  body[data-state="done"] .sound-btn{background:rgba(8,16,28,.62);
     color:#f5f2ea;border-color:rgba(255,255,255,.28)}
   .foot{margin:16px 0 0;text-align:center;font-family:ui-monospace,Menlo,monospace;
     font-size:11px;letter-spacing:.3em;color:var(--ink-soft);
@@ -270,7 +270,7 @@
   .sound-btn{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right:14px;z-index:30;
     width:42px;height:42px;border-radius:50%;border:1px solid var(--ghost-border);
     background:var(--ghost);color:var(--ink);cursor:pointer;display:grid;place-items:center;
-    backdrop-filter:blur(6px);transition:transform .18s,opacity .18s}
+    transition:transform .18s,opacity .18s}
   .sound-btn:hover{transform:translateY(-1px)}
   .sound-btn svg{width:20px;height:20px}
   .sound-btn .waves{transition:opacity .18s}
@@ -418,7 +418,7 @@
     <section class="scene flip-face flip-front" id="scene" aria-label="明信片与圣诞树">
       <div class="card-tilt" id="cardTilt">
         <div class="card" id="card">
-          <div class="face front"><canvas id="photoCanvas" width="360" height="480" aria-label="像素化照片"></canvas></div>
+          <div class="face front"><canvas id="photoCanvas" width="720" height="960" aria-label="明信片照片"></canvas></div>
           <div class="face back" id="cardBack" inert>
             <div class="stamp" aria-hidden="true">★</div>
             <div class="letter-line"><label for="toName">亲爱的</label><input id="toName" maxlength="12" value="朋友" autocomplete="off" aria-label="亲爱的（对方名字）" disabled></div>
@@ -521,6 +521,12 @@
   <button id="shareFallbackClose">知道了</button>
 </div>
 <input type="file" id="fileInput" accept="image/*" hidden>
+<!-- 内嵌收信人信件（离线文件用）：把下面 JSON 的 null 换成
+     {"to":"称呼","body":"正文","from":"落款","photo":"data:image/jpeg;base64,..."}
+     打开页面即进入收信人流程（信封→信→明信片粉碎长树），明信片正面
+     显示 photo 的高清原图。留 null 则是普通制作页；带 #t= 的分享
+     链接优先级高于内嵌配置。 -->
+<script type="application/json" id="embeddedLetter">null</script>
 <script>
 "use strict";
 /* ================= helpers ================= */
@@ -532,6 +538,30 @@ function css(c,a){return"rgba("+(c[0]|0)+","+(c[1]|0)+","+(c[2]|0)+","+(a==null?
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function easeInOut(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
 var REDUCED=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Swipe smoothness on mid-range Android: cap canvas resolution,
+   start leaner on weak devices, and step quality down further if
+   frames stay slow (see the frame-time watcher in frame()).
+   DPR 2 full-screen canvases x2 + ~15k fragments + backdrop blur
+   was the jank; blur is gone from the CSS, this handles the rest. */
+var IS_COARSE=!!(window.matchMedia&&matchMedia("(pointer: coarse)").matches);
+var LOW_END=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||
+            (navigator.deviceMemory&&navigator.deviceMemory<=4);
+var quality={tier:LOW_END?1:0,
+  dprCap:LOW_END?1.5:(IS_COARSE?1.75:2),
+  flakes:LOW_END?170:270,glowSparkles:!LOW_END,
+  spiralPasses:LOW_END?2:3,highlights:!LOW_END,
+  drawRatio:1,sizeBoost:1};
+function downgradeQuality(){
+  if(quality.tier>=3)return;
+  quality.tier++;
+  if(quality.tier===1){quality.dprCap=Math.min(quality.dprCap,1.5);
+    quality.flakes=170;quality.glowSparkles=false;quality.spiralPasses=2}
+  else if(quality.tier===2){quality.dprCap=1.25;quality.flakes=120;
+    quality.highlights=false;quality.drawRatio=.82;quality.sizeBoost=1.1}
+  else{quality.dprCap=1;quality.flakes=80;
+    quality.drawRatio=.65;quality.sizeBoost=1.22}
+  if(typeof fx!=="undefined"){fx._cw=0;snowC._cw=0}
+}
 var toastTimer=0;
 function toast(msg){var el=$("toast");el.textContent=msg;el.classList.add("show");
   clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show")},3600)}
@@ -554,12 +584,14 @@ function ensureAudio(){
     var d=noiseBuffer.getChannelData(0);
     for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   }
-  if(audioCtx.state==="suspended")audioCtx.resume();
+  if(audioCtx.state==="suspended"&&!document.hidden)audioCtx.resume();
   return audioCtx;
 }
 /* a just-resumed context may still report "suspended" for a beat;
    scheduling anyway queues the sound instead of dropping the first one */
-function audioReady(){return !!audioCtx&&soundOn}
+/* hidden page = silent page: never schedule notes while backgrounded,
+   or they queue against the frozen clock and burst out on return */
+function audioReady(){return !!audioCtx&&soundOn&&!document.hidden}
 function noiseSource(loop){
   var src=audioCtx.createBufferSource();
   src.buffer=noiseBuffer;src.loop=!!loop;
@@ -710,6 +742,7 @@ var MB_MELODY=(function(){
 var MB_CHORDS=[130.81,130.81,130.81,130.81, 174.61,174.61,130.81,196.00,
                130.81,130.81,130.81,130.81, 174.61,174.61,196.00,130.81];
 var musicBox={playing:false,pending:false,timer:0,nextAt:0,index:0,nodes:[],gain:null};
+var resumeMusicOnReturn=false;
 function scheduleMusicBox(){
   if(!musicBox.playing||!audioCtx)return;
   /* after a long background throttle, resume from now instead of
@@ -733,6 +766,7 @@ function scheduleMusicBox(){
 }
 function startMusicBox(withStar){
   if(musicBox.playing)return;
+  if(document.hidden){resumeMusicOnReturn=true;return}
   if(!audioReady()){musicBox.pending=true;return}  /* waits for first tap */
   musicBox.pending=false;musicBox.playing=true;
   musicBox.gain=audioCtx.createGain();             /* fresh gain per run */
@@ -748,7 +782,7 @@ function startMusicBox(withStar){
   scheduleMusicBox();
   musicBox.timer=setInterval(scheduleMusicBox,200);
 }
-function stopMusicBox(){
+function stopMusicBox(immediate){
   musicBox.pending=false;
   if(!musicBox.playing)return;
   musicBox.playing=false;
@@ -756,11 +790,21 @@ function stopMusicBox(){
   var gain=musicBox.gain,nodes=musicBox.nodes;
   musicBox.gain=null;musicBox.nodes=[];
   if(audioCtx&&gain){
-    gain.gain.setTargetAtTime(0,audioCtx.currentTime,0.04);
-    setTimeout(function(){
+    if(immediate){
+      /* leaving the page: kill every queued note now, no fade --
+         a fade scheduled on a suspended clock would only run
+         (audibly) when the page comes back */
+      try{gain.gain.cancelScheduledValues(audioCtx.currentTime);
+        gain.gain.value=0}catch(e){}
       nodes.forEach(function(o){try{o.stop()}catch(e){}});
       try{gain.disconnect()}catch(e){}
-    },260);
+    }else{
+      gain.gain.setTargetAtTime(0,audioCtx.currentTime,0.04);
+      setTimeout(function(){
+        nodes.forEach(function(o){try{o.stop()}catch(e){}});
+        try{gain.disconnect()}catch(e){}
+      },260);
+    }
   }
 }
 function playTreeChime(){startMusicBox(true)}
@@ -793,11 +837,44 @@ $("soundBtn").addEventListener("click",function(){
     if(state==="done")setTimeout(function(){startMusicBox(false)},80);
     else setTimeout(function(){musicBoxNote(1318.51,0,0.07,0.8)},40);
   }else{
+    resumeMusicOnReturn=false;
     stopMusicBox();
     if(masterGain&&audioCtx)
       masterGain.gain.setTargetAtTime(0,audioCtx.currentTime,0.03);
   }
 });
+/* Leaving the page must silence it: switching apps, locking the
+   phone, or exiting the webview stops the music box (and any
+   shredder / sparkle sound) and suspends the whole AudioContext,
+   so nothing keeps playing from the background. Coming back
+   resumes the tune only if it was playing when the page left,
+   the sound switch is still on, and the tree is still showing. */
+function silenceForBackground(){
+  if(musicBox.playing||musicBox.pending)resumeMusicOnReturn=true;
+  stopMusicBox(true);
+  stopShredSound(true);
+  sparkleTimers.forEach(clearTimeout);sparkleTimers=[];
+  if(audioCtx&&audioCtx.state==="running"){
+    try{audioCtx.suspend()}catch(e){}
+  }
+}
+function resumeFromBackground(){
+  if(document.hidden)return;
+  var want=resumeMusicOnReturn||musicBox.pending;
+  resumeMusicOnReturn=false;
+  if(!want||!soundOn)return;
+  ensureAudio();
+  if(typeof state!=="undefined"&&state==="done")
+    setTimeout(function(){startMusicBox(false)},60);
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="hidden")silenceForBackground();
+  else resumeFromBackground();
+});
+window.addEventListener("pagehide",silenceForBackground);
+window.addEventListener("pageshow",resumeFromBackground);
+document.addEventListener("freeze",silenceForBackground);
+document.addEventListener("resume",resumeFromBackground);
 
 /* ================= sample scenes (procedural) ================= */
 function pine(ctx,x,y,h,color,snow,rng){
@@ -951,7 +1028,7 @@ var SAMPLES=[
  }}
 ];
 /* ================= state & source image ================= */
-var SRC_W=360,SRC_H=480,GRID_X=72,GRID_Y=96;
+var SRC_W=720,SRC_H=960,GRID_X=72,GRID_Y=96;
 var sourceCanvas=document.createElement("canvas");sourceCanvas.width=SRC_W;sourceCanvas.height=SRC_H;
 var sampleCanvas=document.createElement("canvas");sampleCanvas.width=GRID_X;sampleCanvas.height=GRID_Y;
 var state="compose"; /* compose | envelope | letter | shred-ready | shredding | assembling | done */
@@ -962,31 +1039,70 @@ var customPixelsB64=null, customThumbUrl=null, customImageUrl=null;
 var draftReady=false; /* draft saving starts once init has restored/opened */
 var sampleCanvases=SAMPLES.map(function(s,i){
   var c=document.createElement("canvas");c.width=SRC_W;c.height=SRC_H;
-  s.draw(c.getContext("2d"),SRC_W,SRC_H,mulberry(1000+i*77));return c});
+  var ctx=c.getContext("2d");ctx.scale(SRC_W/360,SRC_H/480);
+  s.draw(ctx,360,480,mulberry(1000+i*77));return c});
 
 function setState(s){state=s;document.body.dataset.state=s;syncControls()}
 function letterValues(){
   return{to:($("toName").value||"").trim()||"朋友",
          body:($("letterBody").value||"").trim()||"圣诞快乐。",
          from:($("fromName").value||"").trim()||"我"}}
+/* the postcard front shows the photo itself at full resolution --
+   no pixel-grid downsample. GRID_X/GRID_Y now only feed the
+   fragment colours when the tree is built. */
 function renderFront(){
   var pc=$("photoCanvas"),ctx=pc.getContext("2d");
-  var small=document.createElement("canvas");small.width=GRID_X;small.height=GRID_Y;
-  small.getContext("2d").drawImage(sourceCanvas,0,0,GRID_X,GRID_Y);
-  ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,SRC_W,SRC_H);
-  ctx.drawImage(small,0,0,SRC_W,SRC_H);
+  ctx.imageSmoothingEnabled=true;
+  if("imageSmoothingQuality" in ctx)ctx.imageSmoothingQuality="high";
+  ctx.clearRect(0,0,SRC_W,SRC_H);
+  ctx.drawImage(sourceCanvas,0,0,SRC_W,SRC_H);
+}
+/* draw an image cover-cropped into a fresh SRC_W x SRC_H canvas */
+function coverCanvas(img){
+  var c=document.createElement("canvas");c.width=SRC_W;c.height=SRC_H;
+  var ctx=c.getContext("2d");
+  ctx.imageSmoothingEnabled=true;
+  if("imageSmoothingQuality" in ctx)ctx.imageSmoothingQuality="high";
+  var scale=Math.max(SRC_W/img.width,SRC_H/img.height);
+  var w=img.width*scale,h=img.height*scale;
+  ctx.drawImage(img,(SRC_W-w)/2,(SRC_H-h)/2,w,h);
+  return c;
+}
+var photoToken=0; /* invalidates stale async photo loads */
+function setCustomPhoto(canvas){
+  customSource=canvas;
+  selected={kind:"custom",name:"我的照片"};
+  sourceCanvas.getContext("2d").drawImage(canvas,0,0);
+  renderFront();
+  var t=document.createElement("canvas");t.width=94;t.height=125;
+  t.getContext("2d").drawImage(canvas,0,0,94,125);
+  customThumbUrl=t.toDataURL("image/jpeg",.85);
+  syncThumbs();
+  if(state==="envelope"&&!sharedView)
+    try{$("envPaperImg").src=sourceCanvas.toDataURL("image/jpeg",.88)}catch(e){}
 }
 function selectSample(i){
+  photoToken++;
   selected={kind:"sample",index:i,name:SAMPLES[i].name};
   sourceCanvas.getContext("2d").drawImage(sampleCanvases[i],0,0);
   renderFront();syncThumbs();
 }
+var sampleThumbUrls=null;
 function syncThumbs(){
+  if(!sampleThumbUrls){
+    /* small cached thumbs: regenerating six full-size JPEG data
+       URLs on every selection was pure jank and memory churn */
+    sampleThumbUrls=sampleCanvases.map(function(c){
+      var t=document.createElement("canvas");t.width=94;t.height=125;
+      t.getContext("2d").drawImage(c,0,0,94,125);
+      return t.toDataURL("image/jpeg",.85);
+    });
+  }
   var wrap=$("thumbs");wrap.innerHTML="";
   SAMPLES.forEach(function(s,i){
     var b=document.createElement("button");b.className="thumb"+(selected.kind==="sample"&&selected.index===i?" active":"");
     b.title=s.name;b.setAttribute("aria-label","示例图："+s.name);
-    var img=document.createElement("img");img.src=sampleCanvases[i].toDataURL("image/png");img.alt=s.name;
+    var img=document.createElement("img");img.src=sampleThumbUrls[i];img.alt=s.name;
     b.appendChild(img);b.addEventListener("click",function(){selectSample(i);unflip();saveDraft()});
     wrap.appendChild(b)});
   if(customThumbUrl){
@@ -1011,12 +1127,9 @@ $("fileInput").addEventListener("change",function(e){
   if(!file)return;
   var url=URL.createObjectURL(file),img=new Image();
   img.onload=function(){
-    var c=document.createElement("canvas");c.width=SRC_W;c.height=SRC_H;
-    var ctx=c.getContext("2d"),scale=Math.max(SRC_W/img.width,SRC_H/img.height);
-    var w=img.width*scale,h=img.height*scale;
-    ctx.drawImage(img,(SRC_W-w)/2,(SRC_H-h)/2,w,h);
-    customSource=c;customPixelsB64=encodePixels(c);
-    try{customImageUrl=c.toDataURL("image/jpeg",.85)}catch(err){customImageUrl=null}
+    var c=coverCanvas(img);
+    customSource=c;customPixelsB64=encodeSharePhoto(c);
+    try{customImageUrl=c.toDataURL("image/jpeg",.88)}catch(err){customImageUrl=null}
     var t=document.createElement("canvas");t.width=94;t.height=125;
     t.getContext("2d").drawImage(c,0,0,94,125);customThumbUrl=t.toDataURL("image/jpeg",.85);
     selected={kind:"custom",name:"我的照片"};
@@ -1329,6 +1442,11 @@ function buildBranches(seed){
   branches=segs;
 }
 function buildParticles(){
+  /* fewer, slightly larger fragments on phones -- same coverage,
+     far less per-frame fill work while a finger brushes them */
+  STEP=LOW_END?.78:(IS_COARSE?.68:.6);
+  spiralCache=null;
+  prevModeCounts={falling:0,landed:0,returning:0};
   var cells=samplePhotoColors();
   var hash=2166136261;
   for(var hi=0;hi<cells.length;hi+=37){
@@ -1342,20 +1460,45 @@ function buildParticles(){
   particles=pts.map(function(p,i){
     var cellIdx=Math.min(cells.length-1,Math.floor((i+.5)/pts.length*cells.length));
     var photo=cells[cellIdx],fin=finalColor(p,treeBaseColor);
+    var alpha=p.alpha==null?1:p.alpha;
+    /* quantize the resting colour so thousands of fragments share
+       a few hundred fill styles and draw in long same-colour runs */
+    var finQ=[clamp(Math.round(fin[0]/6)*6,0,255),
+              clamp(Math.round(fin[1]/6)*6,0,255),
+              clamp(Math.round(fin[2]/6)*6,0,255)];
+    var round=p.type==="ornament"||p.type==="light";
+    var sizeVar=.84+rng()*.3;
+    var twCss=null;
+    if(p.type==="light"||p.type==="ornament"||p.type==="star"){
+      twCss=[];
+      for(var tk=0;tk<8;tk++)
+        twCss.push(css(mix(fin,[255,252,240],tk/7*.42),alpha));
+    }
     return{tx:p.tx,ty:p.ty,type:p.type,seed:p.seed,hw:p.hw||10,axis:p.axis||0,
-      streak:!!p.streak,alpha:p.alpha==null?1:p.alpha,
+      streak:!!p.streak,alpha:alpha,round:round,twCss:twCss,
+      sizeK:1.24*sizeVar*(p.type==="ornament"?2.05:p.type==="light"?1.35:1),
       photo:photo,final:fin,photoCss:css(photo),
-      finalCss:css(fin,p.alpha==null?1:p.alpha),
+      finalCss:css(finQ,alpha),
       colRatio:(cellIdx%GRID_X)/(GRID_X-1),
       spawnDelay:(1-Math.floor(cellIdx/GRID_X)/(GRID_Y-1))*2.62+rng()*.16,
       assembleDelay:growthDelay(p,rng),
       growDur:.82+rng()*.3,
-      sizeVar:.84+rng()*.3,sway:(rng()-.5)*2,phase:rng()*6.28,
+      sizeVar:sizeVar,sway:(rng()-.5)*2,phase:rng()*6.28,
       pileXR:.5+(rng()+rng()-1)*.30,pileLift:Math.pow(rng(),1.22),
       x:0,y:0,vx:0,vy:0,ox:0,oy:0,pvx:0,pvy:0,
       mode:0,fx:0,fy:0,fvx:0,fvy:0,spin:0,freeUntil:0,startFy:0,fallLimit:9,ambient:false,
       landY:96,returnAt:0,returnStarted:false,fallGrav:52,
       spawned:false,settled:false,rot:(rng()-.5)*.9};
+  });
+  /* trunk first (it sits under the canopy), then long runs of one
+     fill colour -- the frame loop changes fillStyle a few hundred
+     times instead of once per fragment */
+  particles.sort(function(a,b){
+    var ta=a.type==="trunk"?0:1,tb=b.type==="trunk"?0:1;
+    if(ta!==tb)return ta-tb;
+    if(a.finalCss<b.finalCss)return-1;
+    if(a.finalCss>b.finalCss)return 1;
+    return a.ty-b.ty;
   });
 }
 /* ================= controls & flow ================= */
@@ -1471,7 +1614,7 @@ function setupIntroEnvelope(){
   var v=letterValues();
   $("envTo").textContent="致："+v.to;
   $("envFrom").textContent=v.from+" 寄";
-  try{$("envPaperImg").src=sourceCanvas.toDataURL("image/png")}catch(e){}
+  try{$("envPaperImg").src=sourceCanvas.toDataURL("image/jpeg",.88)}catch(e){}
 }
 function makeOwn(){
   /* recipient becomes the sender: draft saving (blocked while
@@ -1563,13 +1706,28 @@ var nightAmount=0;
 /* fallen snow piles up along the ground and slowly thickens,
    up to a cap; the scene drift under the tree grows with it */
 var snowDepth=7;
-function fit(c){
-  var w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
-  var dpr=DPR=Math.min(2,window.devicePixelRatio||1);
+function fit(c,cap){
+  var w=c._cw,h=c._ch;
+  if(!w||!h){w=c.clientWidth;h=c.clientHeight;c._cw=w;c._ch=h}
+  if(!w||!h)return;
+  var dpr=Math.min(cap||quality.dprCap,window.devicePixelRatio||1);
+  if(c===fx)DPR=dpr;
   if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){
     c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
   c.getContext("2d").setTransform(dpr,0,0,dpr,0,0);
 }
+/* reading clientWidth every frame forces layout work on the swipe
+   path; ResizeObserver keeps the cached size current instead */
+if(window.ResizeObserver){
+  var canvasRO=new ResizeObserver(function(entries){
+    entries.forEach(function(en){
+      en.target._cw=en.contentRect.width;
+      en.target._ch=en.contentRect.height;
+    });
+  });
+  canvasRO.observe(fx);canvasRO.observe(snowC);
+}
+window.addEventListener("resize",function(){fx._cw=0;snowC._cw=0;pokeRect=null});
 /* host bottom chrome (tab bar / safe area) the floating controls
    clear; cached because treeBox runs per particle while assembling */
 var bottomPad=0;
@@ -1596,34 +1754,72 @@ function pilePos(p,W,H){
   return{x:box.cx+(p.pileXR-.5)*box.th*.64,y:baseY-p.pileLift*mound};
 }
 var lastNow=performance.now();
+var frameAcc=0,frameCount=0,swayRows=null,particleLastFill=null;
+var driftGradCache={key:"",grad:null};
+function setParticleFill(c){
+  if(c!==particleLastFill){fxCtx.fillStyle=c;particleLastFill=c}
+}
 function frame(now){
   requestAnimationFrame(frame);
-  var dt=Math.min(.05,(now-lastNow)/1000);lastNow=now;
-  /* snow: dense fall, landing on a drift that thickens over time */
-  fit(snowC);
-  var sw=snowC.clientWidth,sh=snowC.clientHeight;
+  var rawMs=now-lastNow;
+  var dt=Math.min(.05,rawMs/1000);lastNow=now;
+  /* envelope face fully covers the scene: nothing to draw */
+  if(state==="done"&&doneFlipped&&!flipAnimating)return;
+  /* sustained slow frames -> step quality down (DPR, snow count,
+     glow passes, fragment draw ratio) until swiping is smooth */
+  if(rawMs>4&&rawMs<100&&
+     (state==="done"||state==="assembling"||state==="shredding")){
+    frameAcc+=rawMs;frameCount++;
+    if(frameCount>=90){
+      if(frameAcc/frameCount>27)downgradeQuality();
+      frameAcc=0;frameCount=0;
+    }
+  }
+  /* snow: dense fall, landing on a drift that thickens over time.
+     Stars and flakes draw as a few batched paths (alpha buckets)
+     instead of one arc+fill each. */
+  fit(snowC,Math.min(1.5,quality.dprCap));
+  var sw=snowC._cw||snowC.clientWidth,sh=snowC._ch||snowC.clientHeight;
   snowCtx.clearRect(0,0,sw,sh);
   var nightTarget=(state==="assembling"||state==="done")?1:0;
   if(REDUCED)nightAmount=nightTarget;
   else nightAmount+=(nightTarget-nightAmount)*Math.min(1,dt*.85);
   if(nightAmount>.01&&sw&&sh){
-    nightStars.forEach(function(st){
+    var starBuckets=[[],[],[],[]];
+    for(var si=0;si<nightStars.length;si++){
+      var st=nightStars[si];
       var tw=.45+.55*(.5+.5*Math.sin(now/640+st.phase));
-      snowCtx.globalAlpha=nightAmount*tw*.9;
-      snowCtx.fillStyle="#fdf6dd";
-      snowCtx.beginPath();snowCtx.arc(st.x*sw,st.y*sh,st.r,0,7);snowCtx.fill()});
+      starBuckets[Math.min(3,(tw*4)|0)].push(st);
+    }
+    snowCtx.fillStyle="#fdf6dd";
+    for(var sb=0;sb<4;sb++){
+      if(!starBuckets[sb].length)continue;
+      snowCtx.globalAlpha=nightAmount*(.45+.55*(sb+.5)/4)*.9;
+      snowCtx.beginPath();
+      for(var sj=0;sj<starBuckets[sb].length;sj++){
+        var spt=starBuckets[sb][sj];
+        snowCtx.moveTo(spt.x*sw+spt.r,spt.y*sh);
+        snowCtx.arc(spt.x*sw,spt.y*sh,spt.r,0,7);
+      }
+      snowCtx.fill();
+    }
     snowCtx.globalAlpha=1;
   }
   if(REDUCED)snowDepth=16;
   else snowDepth=Math.min(Math.min(30,sh*.045+8),snowDepth+dt*.16);
   if(sw&&sh){
-    var driftGrad=snowCtx.createLinearGradient(0,sh-snowDepth-8,0,sh);
     var driftA=.97-nightAmount*.42;
-    if(darkMode){driftGrad.addColorStop(0,"rgba(244,248,252,"+driftA+")");
-      driftGrad.addColorStop(1,"rgba(183,200,219,"+driftA+")")}
-    else{driftGrad.addColorStop(0,"rgba(255,255,255,"+driftA+")");
-      driftGrad.addColorStop(1,"rgba(216,229,239,"+driftA+")")}
-    snowCtx.fillStyle=driftGrad;
+    var driftKey=sh+"|"+(snowDepth|0)+"|"+(darkMode?1:0)+"|"+
+      Math.round(driftA*20);
+    if(driftGradCache.key!==driftKey){
+      var dg=snowCtx.createLinearGradient(0,sh-snowDepth-8,0,sh);
+      if(darkMode){dg.addColorStop(0,"rgba(244,248,252,"+driftA+")");
+        dg.addColorStop(1,"rgba(183,200,219,"+driftA+")")}
+      else{dg.addColorStop(0,"rgba(255,255,255,"+driftA+")");
+        dg.addColorStop(1,"rgba(216,229,239,"+driftA+")")}
+      driftGradCache={key:driftKey,grad:dg};
+    }
+    snowCtx.fillStyle=driftGradCache.grad;
     snowCtx.beginPath();snowCtx.moveTo(0,sh);
     for(var gx=0;gx<=sw;gx+=24)
       snowCtx.lineTo(gx,sh-snowDepth+Math.sin(gx*.011+1.7)*3+Math.sin(gx*.004)*4);
@@ -1635,20 +1831,44 @@ function frame(now){
       if(hx===0)snowCtx.moveTo(hx,hy);else snowCtx.lineTo(hx,hy)}
     snowCtx.stroke();
   }
-  flakes.forEach(function(f){
+  var flakeCount=Math.min(quality.flakes,flakes.length);
+  var flakeBuckets=[[],[],[],[]],shadowPts=[];
+  for(var fi=0;fi<flakeCount;fi++){
+    var f=flakes[fi];
     if(!REDUCED){f.y+=f.v*dt;f.drift+=dt*.7;
       if(f.y*sh>sh-snowDepth+3){f.y=-.02;f.x=Math.random()}}
-    var fx2=f.x*sw+Math.sin(f.drift)*14,fy2=Math.min(f.y*sh,sh-snowDepth+2);
-    snowCtx.globalAlpha=Math.min(.95,.3+f.r*.24);
-    if(!darkMode&&nightAmount<.6){snowCtx.fillStyle="rgba(176,196,214,.55)";
-      snowCtx.beginPath();snowCtx.arc(fx2+.7,fy2+.7,f.r,0,7);snowCtx.fill()}
-    snowCtx.fillStyle=darkMode?"rgba(255,255,255,.92)":"rgba(255,255,255,.95)";
+    var fx2=f.x*sw+Math.sin(f.drift)*14,
+        fy2=Math.min(f.y*sh,sh-snowDepth+2);
+    var fa=Math.min(.95,.3+f.r*.24);
+    flakeBuckets[Math.min(3,Math.max(0,((fa-.4)/.15)|0))]
+      .push([fx2,fy2,f.r]);
+    if(!darkMode&&nightAmount<.6)shadowPts.push([fx2+.7,fy2+.7,f.r]);
+  }
+  if(shadowPts.length){
+    snowCtx.fillStyle="rgba(176,196,214,.5)";
     snowCtx.beginPath();
-    snowCtx.arc(fx2,fy2,f.r,0,7);snowCtx.fill()});
+    for(var shi=0;shi<shadowPts.length;shi++){
+      snowCtx.moveTo(shadowPts[shi][0]+shadowPts[shi][2],shadowPts[shi][1]);
+      snowCtx.arc(shadowPts[shi][0],shadowPts[shi][1],shadowPts[shi][2],0,7);
+    }
+    snowCtx.fill();
+  }
+  snowCtx.fillStyle=darkMode?"rgba(255,255,255,.92)":"rgba(255,255,255,.95)";
+  for(var fb=0;fb<4;fb++){
+    if(!flakeBuckets[fb].length)continue;
+    snowCtx.globalAlpha=.47+fb*.15;
+    snowCtx.beginPath();
+    for(var fj=0;fj<flakeBuckets[fb].length;fj++){
+      var fp=flakeBuckets[fb][fj];
+      snowCtx.moveTo(fp[0]+fp[2],fp[1]);
+      snowCtx.arc(fp[0],fp[1],fp[2],0,7);
+    }
+    snowCtx.fill();
+  }
   snowCtx.globalAlpha=1;
   /* particles */
   fit(fx);
-  var W=fx.clientWidth,H=fx.clientHeight;
+  var W=fx._cw||fx.clientWidth,H=fx._ch||fx.clientHeight;
   fxCtx.clearRect(0,0,W,H);
   if(!particles.length)return;
   var box=treeBox(W,H),t=(now-phaseStart)/1000/TS;
@@ -1661,10 +1881,15 @@ function frame(now){
     drawSnowGround(box,W,H,state==="done"?1:clamp(t/.8,0,1));
     drawSkeleton(box,state==="done"?99:t);
   }
+  /* canopy sway depends only on height row: one sine per row per
+     frame instead of one per fragment */
+  if(state==="done"&&!REDUCED){
+    if(!swayRows)swayRows=new Array(112);
+    for(var ri=0;ri<112;ri++)swayRows[ri]=Math.sin(now/1700+ri/16);
+  }else swayRows=null;
+  particleLastFill=null;
   for(var i=0;i<particles.length;i++)
-    if(particles[i].type==="trunk")drawParticle(particles[i],t,now,W,H,box);
-  for(var j=0;j<particles.length;j++)
-    if(particles[j].type!=="trunk")drawParticle(particles[j],t,now,W,H,box);
+    drawParticle(particles[i],t,now,W,H,box);
   if(state==="assembling"||state==="done"){
     var spiralA=state==="done"?1:clamp((t-2.1)/.8,0,1);
     var spiralP=state==="done"?1:clamp((t-2.1)/1.05,0,1);
@@ -1705,6 +1930,7 @@ function updateShred(t,dt,W,H){
 }
 /* the snowfield the tree and gifts stand in; its surface rises a
    little as the background snow piles up */
+var groundGradCache={key:"",grad:null};
 function drawSnowGround(box,W,H,alpha){
   if(alpha<=0)return;
   /* the snowfield is the ground itself: it fills the whole width
@@ -1719,16 +1945,22 @@ function drawSnowGround(box,W,H,alpha){
     return surfY+Math.pow((x-box.cx)/(W*.62),2)*box.th*.02
       +Math.sin(x*.011+1.7)*3+Math.sin(x*.004)*4;
   }
-  var grad=fxCtx.createLinearGradient(0,surfY-box.th*.02,0,H);
-  var aTop=.98*alpha,aMid=.95*alpha,aBot=(fullscreen?.97:.06)*alpha;
-  if(darkMode||nightAmount>.4){
-    grad.addColorStop(0,"rgba(248,251,254,"+aTop+")");
-    grad.addColorStop(.45,"rgba(219,231,243,"+aMid+")");
-    grad.addColorStop(1,"rgba(176,197,220,"+aBot+")");}
-  else{
-    grad.addColorStop(0,"rgba(255,255,255,"+aTop+")");
-    grad.addColorStop(.45,"rgba(233,241,248,"+aMid+")");
-    grad.addColorStop(1,"rgba(205,222,238,"+aBot+")");}
+  var gKey=(surfY|0)+"|"+H+"|"+Math.round(alpha*20)+"|"+
+    (fullscreen?1:0)+"|"+((darkMode||nightAmount>.4)?1:0);
+  if(groundGradCache.key!==gKey){
+    var grad=fxCtx.createLinearGradient(0,surfY-box.th*.02,0,H);
+    var aTop=.98*alpha,aMid=.95*alpha,aBot=(fullscreen?.97:.06)*alpha;
+    if(darkMode||nightAmount>.4){
+      grad.addColorStop(0,"rgba(248,251,254,"+aTop+")");
+      grad.addColorStop(.45,"rgba(219,231,243,"+aMid+")");
+      grad.addColorStop(1,"rgba(176,197,220,"+aBot+")");}
+    else{
+      grad.addColorStop(0,"rgba(255,255,255,"+aTop+")");
+      grad.addColorStop(.45,"rgba(233,241,248,"+aMid+")");
+      grad.addColorStop(1,"rgba(205,222,238,"+aBot+")");}
+    groundGradCache={key:gKey,grad:grad};
+  }
+  var grad=groundGradCache.grad;
   fxCtx.fillStyle=grad;
   fxCtx.beginPath();
   fxCtx.moveTo(0,H);
@@ -1760,22 +1992,39 @@ function drawSkeleton(box,t){
   }
 }
 /* soft aura in the tree's own colour behind the canopy, a warm
-   halo around the star, and the tree's shadow on the snow */
+   halo around the star, and the tree's shadow on the snow.
+   All three are pre-rendered radial-gradient sprites drawn with
+   drawImage -- creating full-screen gradients every frame was a
+   steady tax on the swipe path. */
+function radialSprite(stops){
+  var c=document.createElement("canvas");c.width=c.height=256;
+  var ctx=c.getContext("2d");
+  var g=ctx.createRadialGradient(128,128,2,128,128,127);
+  stops.forEach(function(st){g.addColorStop(st[0],st[1])});
+  ctx.fillStyle=g;ctx.fillRect(0,0,256,256);
+  return c;
+}
+var haloSprite=null,shadowSprite=null,auraSprite=null,auraKey="";
 function drawGlow(box,now,alpha,H){
   var u=box.th/100;
-  var aura=mix(treeBaseColor,[255,250,240],.38);
-  fxCtx.save();
-  fxCtx.translate(box.cx,box.top+box.th*.53);
-  fxCtx.scale(.74,1);
-  var ag=fxCtx.createRadialGradient(0,0,box.th*.04,0,0,box.th*.56);
-  ag.addColorStop(0,css(aura,.26*alpha));
-  ag.addColorStop(.55,css(aura,.12*alpha));
-  ag.addColorStop(1,css(aura,0));
-  fxCtx.fillStyle=ag;
-  fxCtx.beginPath();fxCtx.arc(0,0,box.th*.56,0,7);fxCtx.fill();
-  fxCtx.restore();
+  var key=treeBaseColor.join(",");
+  if(!auraSprite||auraKey!==key){
+    auraKey=key;
+    var aura=mix(treeBaseColor,[255,250,240],.38);
+    auraSprite=radialSprite([[0,css(aura,.26)],[.55,css(aura,.12)],
+                             [1,css(aura,0)]]);
+  }
+  if(!haloSprite)haloSprite=radialSprite(
+    [[0,"rgba(255,220,140,.62)"],[.4,"rgba(255,214,120,.28)"],
+     [1,"rgba(255,214,120,0)"]]);
+  if(!shadowSprite)shadowSprite=radialSprite(
+    [[0,"rgba(24,38,52,.22)"],[1,"rgba(24,38,52,0)"]]);
+  fxCtx.globalAlpha=alpha;
+  var aw=box.th*1.12*.74,ah=box.th*1.12;
+  fxCtx.drawImage(auraSprite,box.cx-aw/2,box.top+box.th*.53-ah/2,aw,ah);
   /* faint sparkles drifting around the silhouette */
-  if(!REDUCED){
+  if(!REDUCED&&quality.glowSparkles){
+    fxCtx.globalAlpha=1;
     var rng=mulberry(731);
     for(var i=0;i<24;i++){
       var sy2=16+rng()*68,side=rng()<.5?-1:1;
@@ -1790,31 +2039,23 @@ function drawGlow(box,now,alpha,H){
       fxCtx.moveTo(px,py-r);fxCtx.lineTo(px,py+r);
       fxCtx.stroke();
     }
+    fxCtx.globalAlpha=alpha;
   }
   var sx=box.cx+treeAxisAt(13)*u,sy=box.top+6.9*u;
   var pulse=REDUCED?1:.84+.16*Math.sin(now/460);
-  var r=box.th*.19*pulse;
-  var g=fxCtx.createRadialGradient(sx,sy,2,sx,sy,r);
-  g.addColorStop(0,"rgba(255,220,140,"+(.62*alpha)+")");
-  g.addColorStop(.4,"rgba(255,214,120,"+(.28*alpha)+")");
-  g.addColorStop(1,"rgba(255,214,120,0)");
-  fxCtx.fillStyle=g;fxCtx.beginPath();fxCtx.arc(sx,sy,r,0,7);fxCtx.fill();
-  fxCtx.save();
-  fxCtx.translate(box.cx,box.top+box.th*.962);
-  fxCtx.scale(1,.09);
-  var shg=fxCtx.createRadialGradient(0,0,box.th*.02,0,0,box.th*.42);
-  shg.addColorStop(0,"rgba(24,38,52,"+(.22*alpha)+")");
-  shg.addColorStop(1,"rgba(24,38,52,0)");
-  fxCtx.fillStyle=shg;
-  fxCtx.beginPath();fxCtx.arc(0,0,box.th*.42,0,7);fxCtx.fill();
-  fxCtx.restore();
+  var hr=box.th*.19*pulse;
+  fxCtx.drawImage(haloSprite,sx-hr,sy-hr,hr*2,hr*2);
+  var shw=box.th*.84,shh=shw*.09;
+  fxCtx.drawImage(shadowSprite,box.cx-shw/2,
+    box.top+box.th*.962-shh/2,shw,shh);
+  fxCtx.globalAlpha=1;
 }
 /* the glowing spiral ribbon of lights winding from the star down
    around the canopy, as in the reference paintings. It is drawn
    over the fragments from the canopy profile, so brushing
    fragments off never breaks or displaces it. Only the front of
    each turn is lit; the back fades behind the tree. */
-var bulbSprite=null;
+var bulbSprite=null,spiralCache=null;
 function getBulbSprite(){
   if(bulbSprite)return bulbSprite;
   var c=document.createElement("canvas");c.width=c.height=64;
@@ -1827,86 +2068,141 @@ function getBulbSprite(){
   ctx.fillStyle=g;ctx.fillRect(0,0,64,64);
   bulbSprite=c;return c;
 }
-function drawSpiral(ctx,cx,top,th,now,alpha,progress){
-  if(alpha<=0||progress<=0)return;
-  var u=th/100,turns=4.3,N=240;
-  var breathe=REDUCED?1:.86+.14*Math.sin(now/950);
-  var sway=REDUCED?0:Math.sin(now/4200)*.07;
-  var buckets=[[],[],[],[]],bulbs=[];
-  var prev=null;
+/* spiral geometry in tree-unit space, built once per tree: the
+   per-frame work is only transforming and stroking the segments */
+function buildSpiralCache(){
+  var turns=4.3,N=200,buckets=[[],[],[],[]],bulbs=[],prev=null;
   for(var i=0;i<=N;i++){
-    var t=i/N;
-    if(t>progress)break;
-    var y=16.5+t*67;
-    var ang=.9+t*turns*Math.PI*2+sway;
+    var t=i/N,y=16.5+t*67;
+    var ang=.9+t*turns*Math.PI*2;
     var depth=Math.cos(ang);            /* 1 = front centre */
-    var rad=silhouetteHw(y)*.97;
-    var x=treeAxisAt(y)+Math.sin(ang)*rad;
-    var pt={x:cx+x*u,y:top+y*u,depth:depth,t:t};
+    var x=treeAxisAt(y)+Math.sin(ang)*silhouetteHw(y)*.97;
+    var pt={x:x,y:y,depth:depth,t:t};
     if(prev&&depth>-.28&&prev.depth>-.28){
       var d=Math.min(depth,prev.depth);
-      var b=d>.62?3:d>.3?2:d>0?1:0;
-      buckets[b].push([prev,pt]);
+      buckets[d>.62?3:d>.3?2:d>0?1:0].push([prev.x,prev.y,x,y,t]);
     }
     if(i%9===0&&depth>.12)bulbs.push(pt);
     prev=pt;
   }
+  spiralCache={buckets:buckets,bulbs:bulbs};
+}
+function drawSpiral(ctx,cx,top,th,now,alpha,progress,forcePasses){
+  if(alpha<=0||progress<=0)return;
+  if(!spiralCache)buildSpiralCache();
+  var u=th/100;
+  var breathe=REDUCED?1:.86+.14*Math.sin(now/950);
   ctx.lineCap="round";ctx.lineJoin="round";
   var passes=[[u*2.3,.15],[u*.95,.32],[Math.max(1.1,u*.36),.95]];
+  var passFrom=passes.length-(forcePasses||quality.spiralPasses);
   for(var b2=0;b2<4;b2++){
-    if(!buckets[b2].length)continue;
+    var segs=spiralCache.buckets[b2];
+    if(!segs.length)continue;
     var depthA=[.16,.42,.72,1][b2];
-    for(var pi=0;pi<passes.length;pi++){
+    for(var pi=passFrom;pi<passes.length;pi++){
       ctx.strokeStyle="rgba(255,222,150,"+
         (passes[pi][1]*depthA*alpha*breathe)+")";
       ctx.lineWidth=passes[pi][0];
       ctx.beginPath();
-      buckets[b2].forEach(function(seg){
-        ctx.moveTo(seg[0].x,seg[0].y);ctx.lineTo(seg[1].x,seg[1].y)});
+      for(var si=0;si<segs.length;si++){
+        var seg=segs[si];
+        if(seg[4]>progress)break;
+        ctx.moveTo(cx+seg[0]*u,top+seg[1]*u);
+        ctx.lineTo(cx+seg[2]*u,top+seg[3]*u);
+      }
       ctx.stroke();
     }
   }
   var sprite=getBulbSprite();
-  bulbs.forEach(function(bulb){
+  for(var bi=0;bi<spiralCache.bulbs.length;bi++){
+    var bulb=spiralCache.bulbs[bi];
+    if(bulb.t>progress)break;
     var tw=REDUCED?.85:.55+.45*Math.sin(now/480-bulb.t*14);
     var size=u*(4.2+4.2*tw)*(.55+.45*bulb.depth);
     ctx.globalAlpha=alpha*(.35+.65*bulb.depth)*tw;
-    ctx.drawImage(sprite,bulb.x-size/2,bulb.y-size/2,size,size);
-  });
+    ctx.drawImage(sprite,cx+bulb.x*u-size/2,top+bulb.y*u-size/2,size,size);
+  }
   ctx.globalAlpha=1;
 }
-/* four-point flare on the star, breathing gently */
+/* four-point flare on the star, breathing gently (sprite) */
+var flareSprite=null;
 function drawStarFlare(box,now,alpha){
   if(alpha<=0)return;
+  if(!flareSprite){
+    var c=document.createElement("canvas");c.width=c.height=256;
+    var ctx=c.getContext("2d");
+    [[128,5.8],[5.8,128]].forEach(function(dim){
+      var grad=dim[0]>dim[1]
+        ?ctx.createLinearGradient(0,128,256,128)
+        :ctx.createLinearGradient(128,0,128,256);
+      grad.addColorStop(0,"rgba(255,232,170,0)");
+      grad.addColorStop(.5,"rgba(255,244,205,.75)");
+      grad.addColorStop(1,"rgba(255,232,170,0)");
+      ctx.fillStyle=grad;
+      ctx.beginPath();
+      ctx.ellipse(128,128,dim[0],dim[1],0,0,7);ctx.fill();
+    });
+    flareSprite=c;
+  }
   var u=box.th/100;
   var sx=box.cx+treeAxisAt(13)*u,sy=box.top+6.9*u;
   var pulse=REDUCED?1:.82+.18*Math.sin(now/620);
   var r=u*11*pulse;
-  fxCtx.save();
-  fxCtx.translate(sx,sy);
-  [[r,u*.5],[u*.5,r]].forEach(function(dim){
-    var grad=fxCtx.createLinearGradient(-dim[0],0,dim[0],0);
-    if(dim[0]<dim[1])grad=fxCtx.createLinearGradient(0,-dim[1],0,dim[1]);
-    grad.addColorStop(0,"rgba(255,232,170,0)");
-    grad.addColorStop(.5,"rgba(255,244,205,"+(.75*alpha)+")");
-    grad.addColorStop(1,"rgba(255,232,170,0)");
-    fxCtx.fillStyle=grad;
-    fxCtx.beginPath();
-    fxCtx.ellipse(0,0,dim[0],dim[1],0,0,7);fxCtx.fill();
-  });
-  fxCtx.restore();
+  fxCtx.globalAlpha=alpha;
+  fxCtx.drawImage(flareSprite,sx-r,sy-r,r*2,r*2);
+  fxCtx.globalAlpha=1;
 }
 function drawParticle(pt,t,now,W,H,box){
-  var x,y,size,round=false;
+  var x,y,size;
   if(state==="shredding"){
     if(!pt.spawned)return;
     x=pt.x;y=pt.y;size=3.9*clamp(W/560,.8,1.15)*pt.sizeVar;
     fxCtx.setTransform(DPR,0,0,DPR,x*DPR,y*DPR);fxCtx.rotate(pt.rot);
-    fxCtx.fillStyle=pt.photoCss;
+    setParticleFill(pt.photoCss);
     fxCtx.fillRect(-size*.85,-size*.39,size*1.7,size*.78);
     fxCtx.setTransform(DPR,0,0,DPR,0,0);return;
   }
-  var tx=box.cx+pt.tx/100*box.th,ty=box.top+pt.ty/100*box.th;
+  var u=box.th/100;
+  if(state==="done"&&pt.mode===0){
+    /* hot path while swiping: precomputed size/colour/twinkle
+       palette, row-cached sway, fillStyle only on colour change
+       (fragments are sorted into same-colour runs at build) */
+    if(quality.drawRatio<1&&pt.seed>quality.drawRatio&&
+       (pt.type==="foliage"||pt.type==="scatter"||pt.type==="snow"))
+      return;
+    x=box.cx+pt.tx*u+pt.ox;y=box.top+pt.ty*u+pt.oy;
+    if(swayRows&&(pt.type==="foliage"||pt.type==="light"||
+       pt.type==="ornament")){
+      var swayK=clamp((84-pt.ty)/70,0,1);
+      x+=swayRows[Math.min(111,Math.max(0,pt.ty|0))]*swayK*box.th*.0026;
+    }
+    size=box.stepPx*pt.sizeK*(pt.round?1:quality.sizeBoost);
+    if(pt.twCss&&!REDUCED){
+      var tw=.5+.5*Math.sin(now/430+pt.phase);
+      if(pt.type==="light"&&pt.seed>.3&&quality.highlights){
+        var hs=box.stepPx*3.4;
+        fxCtx.globalAlpha=.10+.13*tw;
+        fxCtx.drawImage(getBulbSprite(),x-hs/2,y-hs/2,hs,hs);
+        fxCtx.globalAlpha=1;
+        particleLastFill=null;
+      }
+      setParticleFill(pt.twCss[Math.min(7,(tw*8)|0)]);
+    }else setParticleFill(pt.finalCss);
+    if(pt.round){
+      fxCtx.beginPath();fxCtx.arc(x,y,size/2,0,7);fxCtx.fill();
+      if(pt.type==="ornament"&&quality.highlights){
+        fxCtx.fillStyle="rgba(255,255,255,.65)";
+        particleLastFill=null;
+        fxCtx.beginPath();
+        fxCtx.arc(x-size*.16,y-size*.18,size*.12,0,7);fxCtx.fill();
+      }
+    }
+    else if(pt.streak)
+      fxCtx.fillRect(x-size*.3,y-size*.85,size*.6,size*1.7);
+    else fxCtx.fillRect(x-size/2,y-size/2,size,size);
+    return;
+  }
+  var tx=box.cx+pt.tx*u,ty=box.top+pt.ty*u;
   var prog=1;
   if(state==="assembling"){
     prog=clamp((t-pt.assembleDelay)/pt.growDur,0,1);
@@ -1914,7 +2210,7 @@ function drawParticle(pt,t,now,W,H,box){
       /* still resting in the heap at the tree's feet */
       var heap=pilePos(pt,W,H);
       size=box.stepPx*1.05*pt.sizeVar;
-      fxCtx.fillStyle=pt.photoCss;
+      setParticleFill(pt.photoCss);
       fxCtx.fillRect(heap.x-size*.85,heap.y-size*.39,size*1.7,size*.78);
       return;
     }
@@ -1933,51 +2229,32 @@ function drawParticle(pt,t,now,W,H,box){
   }else if(pt.mode!==0){
     /* gently brushed off / drifting down / flying back home:
        free position kept in tree-unit space so resizes stay sane */
-    x=box.cx+pt.fx/100*box.th;y=box.top+pt.fy/100*box.th;
+    x=box.cx+pt.fx*u;y=box.top+pt.fy*u;
     size=box.stepPx*1.12*pt.sizeVar;
     fxCtx.setTransform(DPR,0,0,DPR,x*DPR,y*DPR);fxCtx.rotate(pt.rot);
-    fxCtx.fillStyle=pt.finalCss;
-    if(pt.type==="light"||pt.type==="ornament"){
-      fxCtx.beginPath();fxCtx.arc(0,0,size*(pt.type==="ornament"?.85:.62),0,7);fxCtx.fill();
+    setParticleFill(pt.finalCss);
+    if(pt.round){
+      fxCtx.beginPath();
+      fxCtx.arc(0,0,size*(pt.type==="ornament"?.85:.62),0,7);fxCtx.fill();
     }else if(pt.streak)fxCtx.fillRect(-size*.34,-size*.95,size*.68,size*1.9);
     else fxCtx.fillRect(-size*.8,-size*.42,size*1.6,size*.84);
     fxCtx.setTransform(DPR,0,0,DPR,0,0);return;
   }else{
-    x=tx;y=ty;
-    if(!REDUCED&&(pt.type==="foliage"||pt.type==="light"||pt.type==="ornament")){
-      var swayK=clamp((84-pt.ty)/70,0,1);
-      x+=Math.sin(now/1700+pt.ty/16)*swayK*box.th*.0026;
-    }
-    x+=pt.ox;y+=pt.oy;
+    x=tx+pt.ox;y=ty+pt.oy;
   }
-  var twinkly=pt.type==="light"||pt.type==="ornament"||pt.type==="star";
   var fill;
   if(state==="assembling"&&prog<1)
     fill=css(mix(pt.photo,pt.final,easeInOut(prog)));
-  else if(state==="done"&&twinkly&&!REDUCED){
-    var tw=.5+.5*Math.sin(now/430+pt.phase);
-    fill=css(mix(pt.final,[255,252,240],tw*.42));
-    if(pt.type==="light"&&pt.seed>.3){
-      fxCtx.fillStyle="rgba(255,217,138,"+(.10+.13*tw)+")";
-      fxCtx.beginPath();fxCtx.arc(x,y,box.stepPx*1.7,0,7);fxCtx.fill()}
+  else if(pt.twCss&&!REDUCED){
+    var tw2=.5+.5*Math.sin(now/430+pt.phase);
+    fill=pt.twCss[Math.min(7,(tw2*8)|0)];
   }
   else fill=pt.finalCss;
   var sprout=state==="assembling"?.5+.5*easeInOut(prog):1;
-  size=box.stepPx*1.24*pt.sizeVar*sprout;
-  if(pt.type==="ornament"){round=true;size*=2.05}
-  else if(pt.type==="light"){round=true;size*=1.35}
-  fxCtx.fillStyle=fill;
-  if(round){
-    if(pt.type==="ornament"&&state==="done"){
-      fxCtx.fillStyle="rgba(255,255,255,.5)";
-      fxCtx.beginPath();fxCtx.arc(x-size*.16,y-size*.18,size*.13,0,7);fxCtx.fill();
-      fxCtx.fillStyle=fill;
-    }
+  size=box.stepPx*pt.sizeK*sprout;
+  setParticleFill(fill);
+  if(pt.round){
     fxCtx.beginPath();fxCtx.arc(x,y,size/2,0,7);fxCtx.fill();
-    if(pt.type==="ornament"&&state==="done"){
-      fxCtx.fillStyle="rgba(255,255,255,.65)";
-      fxCtx.beginPath();fxCtx.arc(x-size*.16,y-size*.18,size*.12,0,7);fxCtx.fill();
-    }
   }
   else if(state==="assembling"&&prog<1){
     fxCtx.setTransform(DPR,0,0,DPR,x*DPR,y*DPR);
@@ -1992,12 +2269,14 @@ function drawParticle(pt,t,now,W,H,box){
 /* ================= poking the finished tree ================= */
 /* a finger or cursor sweeps through the canopy like wind */
 var poke={active:false,down:false,x:0,y:0,vx:0,vy:0,lastT:0,chimeAt:0};
+var pokeRect=null; /* cached: getBoundingClientRect per move is layout work */
 function pokePos(e){
-  var r=fx.getBoundingClientRect();
-  return{x:e.clientX-r.left,y:e.clientY-r.top};
+  if(!pokeRect)pokeRect=fx.getBoundingClientRect();
+  return{x:e.clientX-pokeRect.left,y:e.clientY-pokeRect.top};
 }
 fx.addEventListener("pointerdown",function(e){
   if(state!=="done"||doneFlipped||flipAnimating)return;
+  pokeRect=fx.getBoundingClientRect();
   var pos=pokePos(e);
   poke.active=true;poke.down=true;poke.x=pos.x;poke.y=pos.y;
   poke.vx=0;poke.vy=0;poke.lastT=performance.now();
@@ -2043,6 +2322,7 @@ fx.addEventListener("pointerleave",function(e){
    mode: 0 home, 1 falling, 2 landed on the snow, 3 flying back */
 var ambientAt=0;
 var pokeBatch={lastDetach:0,lastLand:0};
+var prevModeCounts={falling:0,landed:0,returning:0};
 function groundLandY(pt,x){
   return 95.1+Math.pow(clamp(Math.abs(x)/52,0,1),2)*1.7+pt.seed*2.1;
 }
@@ -2072,9 +2352,8 @@ function updatePoke(dt,W,H,box){
   /* idle: a fragment occasionally drifts off on its own, then returns */
   if(!REDUCED&&now>ambientAt){
     ambientAt=now+2800+Math.random()*2200;
-    var flying=0;
-    for(var ai=0;ai<particles.length;ai++)
-      if(particles[ai].mode!==0)flying++;
+    var flying=prevModeCounts.falling+prevModeCounts.landed+
+               prevModeCounts.returning;
     if(flying===0){
       for(var tries=0;tries<26;tries++){
         var cand=particles[(Math.random()*particles.length)|0];
@@ -2094,11 +2373,7 @@ function updatePoke(dt,W,H,box){
   }
   /* the whole batch lifts together once everything brushed off
      has landed and settled, and brushing has paused */
-  var falling=0,landed=0;
-  for(var bi=0;bi<particles.length;bi++){
-    if(particles[bi].mode===1)falling++;
-    else if(particles[bi].mode===2)landed++;
-  }
+  var falling=prevModeCounts.falling,landed=prevModeCounts.landed;
   if(landed>0&&falling===0&&
      now-pokeBatch.lastDetach>750&&now-pokeBatch.lastLand>520){
     for(var bj=0;bj<particles.length;bj++){
@@ -2114,11 +2389,13 @@ function updatePoke(dt,W,H,box){
         musicBoxNote(f,t0+fi*.13,.028,.9)});
     }
   }
+  var countFalling=0,countLanded=0,countReturning=0;
   for(var i=0;i<particles.length;i++){
     var pt=particles[i];
     if(pt.mode===0){
       if(brush&&detachable(pt)&&(speedU>4||poke.down)){
-        var dx=pt.tx-pu.x,dy=pt.ty-pu.y,d2=dx*dx+dy*dy;
+        var dx=pt.tx-pu.x,dy=pt.ty-pu.y;
+        var d2=(dx>R||dx<-R||dy>R||dy<-R)?R2+1:dx*dx+dy*dy;
         if(d2<R2){
           var d=Math.sqrt(d2)||1,fall=1-d/R;
           var rate=Math.min(13,(1.1+speedU*.20)*Math.pow(fall,1.3))*
@@ -2126,6 +2403,7 @@ function updatePoke(dt,W,H,box){
           if(REDUCED)rate*=.3;
           if(Math.random()<1-Math.exp(-dt*rate)){
             brushOff(pt,now,pv,pvCap,dx,dy,d,fall,pt.tx,pt.ty);
+            countFalling++;
             continue;
           }
           /* not brushed off yet: part softly around the finger */
@@ -2134,12 +2412,15 @@ function updatePoke(dt,W,H,box){
           pt.pvy+=(dy/d*push+poke.vy*fall*.55)*dt;
         }
       }
-      var k=REDUCED?26:18,c=REDUCED?9:5.5;
-      pt.pvx+=(-k*pt.ox-c*pt.pvx)*dt;
-      pt.pvy+=(-k*pt.oy-c*pt.pvy)*dt;
-      pt.ox+=pt.pvx*dt;pt.oy+=pt.pvy*dt;
-      if(Math.abs(pt.ox)<.02&&Math.abs(pt.pvx)<.4){pt.ox=0;pt.pvx=0}
-      if(Math.abs(pt.oy)<.02&&Math.abs(pt.pvy)<.4){pt.oy=0;pt.pvy=0}
+      /* most fragments sit perfectly still: skip their spring */
+      if(pt.ox||pt.oy||pt.pvx||pt.pvy){
+        var k=REDUCED?26:18,c=REDUCED?9:5.5;
+        pt.pvx+=(-k*pt.ox-c*pt.pvx)*dt;
+        pt.pvy+=(-k*pt.oy-c*pt.pvy)*dt;
+        pt.ox+=pt.pvx*dt;pt.oy+=pt.pvy*dt;
+        if(Math.abs(pt.ox)<.02&&Math.abs(pt.pvx)<.4){pt.ox=0;pt.pvx=0}
+        if(Math.abs(pt.oy)<.02&&Math.abs(pt.pvy)<.4){pt.oy=0;pt.pvy=0}
+      }
     }
     else if(pt.mode===1){
       if(brush&&speedU>8){
@@ -2173,7 +2454,7 @@ function updatePoke(dt,W,H,box){
       pt.rot*=Math.exp(-dt*5);
     }
     else{ /* flying back home with the flock, canopy fills in */
-      if(now<pt.returnAt){pt.rot*=Math.exp(-dt*5);continue}
+      if(now<pt.returnAt){pt.rot*=Math.exp(-dt*5);countReturning++;continue}
       if(!pt.returnStarted){
         pt.returnStarted=true;
         pt.fvy=-(7+pt.seed*8);
@@ -2185,6 +2466,7 @@ function updatePoke(dt,W,H,box){
         if(rd2<R2*.64){
           var rd=Math.sqrt(rd2)||1;
           brushOff(pt,now,pv,pvCap,rx,ry,rd,1-rd/(R*.8),pt.fx,pt.fy);
+          countFalling++;
           continue;
         }
       }
@@ -2201,7 +2483,12 @@ function updatePoke(dt,W,H,box){
         pt.rot+=(0-pt.rot)*Math.min(1,dt*3.5);
       }
     }
+    if(pt.mode===1)countFalling++;
+    else if(pt.mode===2)countLanded++;
+    else if(pt.mode===3)countReturning++;
   }
+  prevModeCounts={falling:countFalling,landed:countLanded,
+                  returning:countReturning};
   if(poke.active&&now-poke.lastT>=150){poke.vx*=.8;poke.vy*=.8}
 }
 /* ================= share (letter encoded in URL hash) ================= */
@@ -2217,19 +2504,24 @@ function b64urlDecode(str){
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   return bytes;
 }
-/* downsampled photo pixels, RGB444 packed: 20x26 -> ~1040 chars */
-function encodePixels(canvas){
-  var w=20,h=26,c=document.createElement("canvas");c.width=w;c.height=h;
-  var ctx=c.getContext("2d");ctx.drawImage(canvas,0,0,w,h);
-  var d=ctx.getImageData(0,0,w,h).data,bytes=new Uint8Array(w*h*3/2);
-  for(var i=0,j=0;i<w*h;i+=2,j+=3){
-    var r1=d[i*4]>>4,g1=d[i*4+1]>>4,b1=d[i*4+2]>>4;
-    var r2=d[i*4+4]>>4,g2=d[i*4+5]>>4,b2=d[i*4+6]>>4;
-    bytes[j]=(r1<<4)|g1;bytes[j+1]=(b1<<4)|r2;bytes[j+2]=(g2<<4)|b2;
-  }
-  return b64urlEncode(bytes);
+/* The photo inside a share link: a 180x240 JPEG (quality .62,
+   roughly 6-9k base64url chars) -- nine times the linear
+   resolution of the old 20x26 RGB444 pixels, so the recipient's
+   postcard and the fragment colours are recognisably the photo,
+   while the link stays short enough for chat apps. The "j:"
+   prefix marks the JPEG form; links and drafts saved by older
+   versions carry bare RGB444 pixels and still decode below. */
+function encodeSharePhoto(canvas){
+  var w=180,h=240,c=document.createElement("canvas");c.width=w;c.height=h;
+  var ctx=c.getContext("2d");
+  ctx.imageSmoothingEnabled=true;
+  if("imageSmoothingQuality" in ctx)ctx.imageSmoothingQuality="high";
+  ctx.drawImage(canvas,0,0,w,h);
+  var url=c.toDataURL("image/jpeg",.62);
+  return "j:"+url.slice(url.indexOf(",")+1)
+    .replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 }
-function decodePixels(b64){
+function decodeLegacyPixels(b64){
   var bytes=b64urlDecode(b64),w=20,h=26;
   var c=document.createElement("canvas");c.width=w;c.height=h;
   var ctx=c.getContext("2d"),img=ctx.createImageData(w,h);
@@ -2241,9 +2533,26 @@ function decodePixels(b64){
   }
   ctx.putImageData(img,0,0);
   var full=document.createElement("canvas");full.width=SRC_W;full.height=SRC_H;
-  var fctx=full.getContext("2d");fctx.imageSmoothingEnabled=false;
+  var fctx=full.getContext("2d");
+  fctx.imageSmoothingEnabled=true;
+  if("imageSmoothingQuality" in fctx)fctx.imageSmoothingQuality="high";
   fctx.drawImage(c,0,0,SRC_W,SRC_H);
   return full;
+}
+/* decode either photo form into an SRC_W x SRC_H canvas; the JPEG
+   form loads through an Image, so this is callback-based */
+function decodeSharePhoto(str,cb){
+  if(typeof str!=="string"||!str){cb(null);return}
+  if(str.slice(0,2)!=="j:"){
+    try{cb(decodeLegacyPixels(str))}catch(e){cb(null)}
+    return;
+  }
+  var b64=str.slice(2).replace(/-/g,"+").replace(/_/g,"/");
+  while(b64.length%4)b64+="=";
+  var img=new Image();
+  img.onload=function(){cb(coverCanvas(img))};
+  img.onerror=function(){cb(null)};
+  img.src="data:image/jpeg;base64,"+b64;
 }
 /* ================= draft: writing is saved as you go =================
    The letter and the chosen / uploaded photo are kept on this
@@ -2275,39 +2584,47 @@ function restoreDraft(){
   if(typeof draft.to==="string")$("toName").value=draft.to;
   if(typeof draft.body==="string")$("letterBody").value=draft.body;
   if(typeof draft.from==="string")$("fromName").value=draft.from;
+  var wantCustom=draft.img==="c";
   if(draft.px){
     customPixelsB64=draft.px;
     customThumbUrl=draft.thumb||null;
     customImageUrl=draft.photo||null;
-    try{customSource=decodePixels(draft.px)}catch(e){customSource=null}
-    if(customSource&&!customThumbUrl){
-      var t=document.createElement("canvas");t.width=94;t.height=125;
-      t.getContext("2d").drawImage(customSource,0,0,94,125);
-      customThumbUrl=t.toDataURL("image/jpeg",.85);
-    }
   }
-  if(draft.img==="c"&&customSource){
+  if(wantCustom&&draft.px){
     selected={kind:"custom",name:"我的照片"};
-    sourceCanvas.getContext("2d").drawImage(customSource,0,0);
-    renderFront();syncThumbs();
+    syncThumbs();
+    var token=++photoToken;
+    var apply=function(canvas){
+      if(!canvas||token!==photoToken||sharedView)return;
+      setCustomPhoto(canvas);
+      customPixelsB64=encodeSharePhoto(canvas);
+    };
     if(customImageUrl){
-      /* swap the pixel placeholder for the full saved photo */
+      /* the full saved photo, at postcard resolution */
       var img=new Image();
-      img.onload=function(){
-        var c=document.createElement("canvas");c.width=SRC_W;c.height=SRC_H;
-        c.getContext("2d").drawImage(img,0,0,SRC_W,SRC_H);
-        customSource=c;customPixelsB64=encodePixels(c);
-        if(selected.kind==="custom"&&!sharedView){
-          sourceCanvas.getContext("2d").drawImage(c,0,0);renderFront();
-          if(state==="envelope")
-            try{$("envPaperImg").src=sourceCanvas.toDataURL("image/png")}catch(e){}
-        }
-        syncThumbs();
-      };
+      img.onload=function(){apply(coverCanvas(img))};
+      img.onerror=function(){
+        decodeSharePhoto(draft.px,function(c){apply(c)})};
       img.src=customImageUrl;
+    }else{
+      decodeSharePhoto(draft.px,apply);
     }
   }else if(typeof draft.img==="number"&&SAMPLES[draft.img]){
     selectSample(draft.img);
+    if(draft.px){
+      /* keep the uploaded photo in the picker, behind the sample */
+      var token2=photoToken;
+      decodeSharePhoto(draft.px,function(canvas){
+        if(!canvas||token2!==photoToken)return;
+        customSource=canvas;
+        if(!customThumbUrl){
+          var t=document.createElement("canvas");t.width=94;t.height=125;
+          t.getContext("2d").drawImage(canvas,0,0,94,125);
+          customThumbUrl=t.toDataURL("image/jpeg",.85);
+        }
+        syncThumbs();
+      });
+    }
   }else{
     syncThumbs();
   }
@@ -2325,7 +2642,7 @@ document.addEventListener("visibilitychange",function(){
    The whole letter travels inside the link itself: recipient,
    body (Chinese and line breaks included, UTF-8 -> base64url),
    signature, and the photo -- a sample index, or the uploaded
-   photo's downsampled pixels. Worst case is ~2.3k characters,
+   photo as a 180x240 JPEG. Worst case is ~9k characters, still
    well within what chat apps and browsers carry.
    Share ONLY copies that link. It never touches the address bar
    or the page state, so the tree on screen stays exactly as it
@@ -2343,8 +2660,10 @@ function buildShareLink(){
   var payload={v:1,to:v.to,body:v.body,from:v.from,
     img:selected.kind==="sample"?selected.index:"c"};
   if(selected.kind==="custom"){
-    if(!customPixelsB64&&customSource)
-      customPixelsB64=encodePixels(customSource);
+    /* re-encode from the full-resolution source every time, so a
+       draft restored from an old low-res link still shares the
+       clearest photo available */
+    if(customSource)customPixelsB64=encodeSharePhoto(customSource);
     if(customPixelsB64)payload.px=customPixelsB64;
     else payload.img=0;
   }
@@ -2399,6 +2718,25 @@ $("shareBtn").addEventListener("click",function(){
     }
   });
 });
+function presentRecipient(payload){
+  $("toName").value=typeof payload.to==="string"&&payload.to?payload.to:"朋友";
+  $("letterBody").value=typeof payload.body==="string"&&payload.body?payload.body:"圣诞快乐。";
+  $("fromName").value=typeof payload.from==="string"&&payload.from?payload.from:"我";
+  sharedView=true;stopMusicBox();
+  $("envelopeWrap").classList.remove("intro");
+  var v=letterValues();
+  $("envTo").textContent="致："+v.to;
+  $("envFrom").textContent=v.from+" 寄";
+  $("envPaperDear").textContent="亲爱的"+v.to+"：";
+  $("sheetDear").textContent="亲爱的"+v.to+"：";
+  $("sheetBody").textContent=v.body;
+  $("sheetSign").textContent="—— "+v.from;
+  envelopeOpened=false;$("envelopeWrap").classList.remove("open");
+  resetCard();unflip();resetDoneFlip();
+  particles=[];
+  $("shredder").classList.remove("show","leave","vibrating");
+  setState("envelope");
+}
 function openSharedLetter(){
   /* the letter rides in the hash; also accept it in the query in
      case a chat app rewrote the link on the way */
@@ -2408,39 +2746,65 @@ function openSharedLetter(){
   try{
     var payload=JSON.parse(new TextDecoder().decode(b64urlDecode(m[1])));
     if(!payload||payload.v!==1)return false;
-    $("toName").value=typeof payload.to==="string"&&payload.to?payload.to:"朋友";
-    $("letterBody").value=typeof payload.body==="string"&&payload.body?payload.body:"圣诞快乐。";
-    $("fromName").value=typeof payload.from==="string"&&payload.from?payload.from:"我";
+    presentRecipient(payload);
     if(payload.img==="c"&&payload.px){
-      customSource=decodePixels(payload.px);customPixelsB64=payload.px;
-      customImageUrl=null;
-      selected={kind:"custom",name:"我的照片"};
-      sourceCanvas.getContext("2d").drawImage(customSource,0,0);
-      var t=document.createElement("canvas");t.width=94;t.height=125;
-      t.getContext("2d").drawImage(customSource,0,0,94,125);
-      customThumbUrl=t.toDataURL("image/jpeg",.85);
-      renderFront();syncThumbs();
+      customPixelsB64=payload.px;customImageUrl=null;
+      selected={kind:"custom",name:"我的照片"};syncThumbs();
+      var token=++photoToken;
+      decodeSharePhoto(payload.px,function(canvas){
+        if(!canvas||token!==photoToken)return;
+        setCustomPhoto(canvas);
+      });
     }else if(typeof payload.img==="number"&&SAMPLES[payload.img]){
       selectSample(payload.img);
     }else{
       selectSample(0);
     }
-    sharedView=true;stopMusicBox();
-    $("envelopeWrap").classList.remove("intro");
-    var v=letterValues();
-    $("envTo").textContent="致："+v.to;
-    $("envFrom").textContent=v.from+" 寄";
-    $("envPaperDear").textContent="亲爱的"+v.to+"：";
-    $("sheetDear").textContent="亲爱的"+v.to+"：";
-    $("sheetBody").textContent=v.body;
-    $("sheetSign").textContent="—— "+v.from;
-    envelopeOpened=false;$("envelopeWrap").classList.remove("open");
-    resetCard();unflip();resetDoneFlip();
-    particles=[];
-    $("shredder").classList.remove("show","leave","vibrating");
-    setState("envelope");
     return true;
   }catch(e){return false}
+}
+/* A letter baked into the file itself (the #embeddedLetter JSON):
+   opening the file goes straight to the recipient flow, and the
+   postcard front shows the embedded photo at full resolution --
+   this is the offline-file path, where no link-length limit
+   applies. A #t= share link takes priority over the embedded
+   letter; with neither, the page is the usual composer. */
+function openEmbeddedLetter(){
+  var el=$("embeddedLetter");
+  if(!el)return false;
+  var payload=null;
+  try{payload=JSON.parse(el.textContent||"null")}catch(e){}
+  if(!payload||typeof payload!=="object")return false;
+  if(!payload.to&&!payload.body&&!payload.photo&&!payload.px)return false;
+  presentRecipient(payload);
+  if(typeof payload.photo==="string"&&
+     payload.photo.slice(0,11)==="data:image/"){
+    selected={kind:"custom",name:"我的照片"};syncThumbs();
+    var token=++photoToken,img=new Image();
+    img.onload=function(){
+      if(token!==photoToken)return;
+      var canvas=coverCanvas(img);
+      setCustomPhoto(canvas);
+      customPixelsB64=encodeSharePhoto(canvas);
+      try{customImageUrl=canvas.toDataURL("image/jpeg",.88)}
+      catch(e){customImageUrl=null}
+    };
+    img.onerror=function(){if(token===photoToken)selectSample(0)};
+    img.src=payload.photo;
+  }else if(payload.px){
+    customPixelsB64=payload.px;customImageUrl=null;
+    selected={kind:"custom",name:"我的照片"};syncThumbs();
+    var token2=++photoToken;
+    decodeSharePhoto(payload.px,function(canvas){
+      if(!canvas||token2!==photoToken)return;
+      setCustomPhoto(canvas);
+    });
+  }else if(typeof payload.img==="number"&&SAMPLES[payload.img]){
+    selectSample(payload.img);
+  }else{
+    selectSample(0);
+  }
+  return true;
 }
 /* a shared link opened while this page is already on screen only
    changes the hash -- pick the letter up instead of sitting on
@@ -2515,7 +2879,7 @@ $("saveBtn").addEventListener("click",function(){
     }else if(p.streak)ctx.fillRect(x-size*.3,y-size*.85,size*.6,size*1.7);
     else ctx.fillRect(x-size/2,y-size/2,size,size);
   });
-  drawSpiral(ctx,cx,top,th,performance.now(),1,1);
+  drawSpiral(ctx,cx,top,th,performance.now(),1,1,3);
   var v=letterValues(),serif='"Kaiti SC","STKaiti","KaiTi","Songti SC",serif';
   ctx.fillStyle="#f3ead8";ctx.textAlign="left";
   ctx.font="42px "+serif;ctx.fillText("亲爱的"+v.to+"：",110,920);
@@ -2542,7 +2906,7 @@ $("saveBtn").addEventListener("click",function(){
    sender's letter and photo. Otherwise the saved draft (letter
    + chosen / uploaded photo) comes back exactly as left. */
 selectSample(0);
-if(!openSharedLetter()){
+if(!openSharedLetter()&&!openEmbeddedLetter()){
   restoreDraft();
   setupIntroEnvelope();
   setState("envelope");
