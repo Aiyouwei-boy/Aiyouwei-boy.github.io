@@ -122,7 +122,7 @@
     transition:visibility 0s linear .38s}
   .card:not(.flipped) .face.back{visibility:hidden}
   .card.flipped .face.front{visibility:hidden}
-  .face.front canvas{width:100%;height:100%;display:block;border-radius:1px}
+  .face.front canvas{width:100%;height:100%;display:block;border-radius:1px;image-rendering:pixelated}
   .face.back{transform:rotateY(180deg);background:var(--paper);color:var(--paper-ink);
     padding:30px 30px 24px;display:flex;flex-direction:column;
     font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif}
@@ -352,7 +352,7 @@
   .envelope-wrap.open .env-to,.envelope-wrap.open .env-from,
   .envelope-wrap.open .env-merry,.envelope-wrap.open .env-stamp{opacity:0}
   /* creator's opening envelope: the postcard picture is inside */
-  .env-paper-img{display:none;width:100%;height:100%;object-fit:cover;border-radius:2px}
+  .env-paper-img{display:none;width:100%;height:100%;object-fit:cover;border-radius:2px;image-rendering:pixelated}
   .envelope-wrap.intro .env-paper{padding:10px}
   .envelope-wrap.intro .env-paper-img{display:block}
   .envelope-wrap.intro .env-paper .pd,
@@ -524,7 +524,7 @@
 <!-- 内嵌收信人信件（离线文件用）：把下面 JSON 的 null 换成
      {"to":"称呼","body":"正文","from":"落款","photo":"data:image/jpeg;base64,..."}
      打开页面即进入收信人流程（信封→信→明信片粉碎长树），明信片正面
-     显示 photo 的高清原图。留 null 则是普通制作页；带 #t= 的分享
+     显示 photo 的像素风版本（90×120 像素网格）。留 null 则是普通制作页；带 #t= 的分享
      链接优先级高于内嵌配置。 -->
 <script type="application/json" id="embeddedLetter">null</script>
 <script>
@@ -1028,9 +1028,13 @@ var SAMPLES=[
  }}
 ];
 /* ================= state & source image ================= */
-var SRC_W=720,SRC_H=960,GRID_X=72,GRID_Y=96;
+var SRC_W=720,SRC_H=960,GRID_X=90,GRID_Y=120;
 var sourceCanvas=document.createElement("canvas");sourceCanvas.width=SRC_W;sourceCanvas.height=SRC_H;
-var sampleCanvas=document.createElement("canvas");sampleCanvas.width=GRID_X;sampleCanvas.height=GRID_Y;
+/* the pixel-art version of the photo: sourceCanvas downsampled
+   to a 90x120 grid. The postcard front, the envelope picture,
+   the picker thumbs and the fragment colours all come from this
+   one grid, so every surface shows the same pixels. */
+var pixelCanvas=document.createElement("canvas");pixelCanvas.width=GRID_X;pixelCanvas.height=GRID_Y;
 var state="compose"; /* compose | envelope | letter | shred-ready | shredding | assembling | done */
 var envelopeOpened=false;
 var doneFlipped=false, flipAnimating=false;
@@ -1047,15 +1051,49 @@ function letterValues(){
   return{to:($("toName").value||"").trim()||"朋友",
          body:($("letterBody").value||"").trim()||"圣诞快乐。",
          from:($("fromName").value||"").trim()||"我"}}
-/* the postcard front shows the photo itself at full resolution --
-   no pixel-grid downsample. GRID_X/GRID_Y now only feed the
-   fragment colours when the tree is built. */
-function renderFront(){
-  var pc=$("photoCanvas"),ctx=pc.getContext("2d");
+/* Pixel-art postcard: downsample the photo to the 90x120 grid
+   (smoothing on, so each cell is the average colour of its patch),
+   then upscale it back to postcard size with smoothing OFF --
+   nearest-neighbour, so every cell lands as a crisp 8x8 block
+   with hard edges, never a soft blur. Sample art, uploads, the
+   embedded photo and share-link photos all pass through here. */
+function pixelCanvasOf(src){
+  var c=document.createElement("canvas");c.width=GRID_X;c.height=GRID_Y;
+  var ctx=c.getContext("2d");
   ctx.imageSmoothingEnabled=true;
   if("imageSmoothingQuality" in ctx)ctx.imageSmoothingQuality="high";
+  ctx.drawImage(src,0,0,GRID_X,GRID_Y);
+  return c;
+}
+function refreshPixelCanvas(){
+  var ctx=pixelCanvas.getContext("2d");
+  ctx.imageSmoothingEnabled=true;
+  if("imageSmoothingQuality" in ctx)ctx.imageSmoothingQuality="high";
+  ctx.clearRect(0,0,GRID_X,GRID_Y);
+  ctx.drawImage(sourceCanvas,0,0,GRID_X,GRID_Y);
+  return pixelCanvas;
+}
+function renderFront(){
+  refreshPixelCanvas();
+  var pc=$("photoCanvas"),ctx=pc.getContext("2d");
+  ctx.imageSmoothingEnabled=false;
   ctx.clearRect(0,0,SRC_W,SRC_H);
-  ctx.drawImage(sourceCanvas,0,0,SRC_W,SRC_H);
+  ctx.drawImage(pixelCanvas,0,0,SRC_W,SRC_H);
+}
+/* picker thumb, taken from the same pixel grid */
+function thumbUrlOf(src){
+  var t=document.createElement("canvas");t.width=94;t.height=125;
+  var ctx=t.getContext("2d");
+  ctx.imageSmoothingEnabled=true;
+  if("imageSmoothingQuality" in ctx)ctx.imageSmoothingQuality="high";
+  ctx.drawImage(pixelCanvasOf(src),0,0,94,125);
+  return t.toDataURL("image/jpeg",.85);
+}
+/* the picture that slides out of the creator's envelope: the raw
+   90x120 grid as PNG, scaled up by CSS with image-rendering:
+   pixelated, so its blocks stay sharp too */
+function updateEnvPaper(){
+  try{$("envPaperImg").src=refreshPixelCanvas().toDataURL("image/png")}catch(e){}
 }
 /* draw an image cover-cropped into a fresh SRC_W x SRC_H canvas */
 function coverCanvas(img){
@@ -1074,12 +1112,9 @@ function setCustomPhoto(canvas){
   selected={kind:"custom",name:"我的照片"};
   sourceCanvas.getContext("2d").drawImage(canvas,0,0);
   renderFront();
-  var t=document.createElement("canvas");t.width=94;t.height=125;
-  t.getContext("2d").drawImage(canvas,0,0,94,125);
-  customThumbUrl=t.toDataURL("image/jpeg",.85);
+  customThumbUrl=thumbUrlOf(canvas);
   syncThumbs();
-  if(state==="envelope"&&!sharedView)
-    try{$("envPaperImg").src=sourceCanvas.toDataURL("image/jpeg",.88)}catch(e){}
+  if(state==="envelope"&&!sharedView)updateEnvPaper();
 }
 function selectSample(i){
   photoToken++;
@@ -1092,11 +1127,7 @@ function syncThumbs(){
   if(!sampleThumbUrls){
     /* small cached thumbs: regenerating six full-size JPEG data
        URLs on every selection was pure jank and memory churn */
-    sampleThumbUrls=sampleCanvases.map(function(c){
-      var t=document.createElement("canvas");t.width=94;t.height=125;
-      t.getContext("2d").drawImage(c,0,0,94,125);
-      return t.toDataURL("image/jpeg",.85);
-    });
+    sampleThumbUrls=sampleCanvases.map(function(c){return thumbUrlOf(c)});
   }
   var wrap=$("thumbs");wrap.innerHTML="";
   SAMPLES.forEach(function(s,i){
@@ -1130,8 +1161,7 @@ $("fileInput").addEventListener("change",function(e){
     var c=coverCanvas(img);
     customSource=c;customPixelsB64=encodeSharePhoto(c);
     try{customImageUrl=c.toDataURL("image/jpeg",.88)}catch(err){customImageUrl=null}
-    var t=document.createElement("canvas");t.width=94;t.height=125;
-    t.getContext("2d").drawImage(c,0,0,94,125);customThumbUrl=t.toDataURL("image/jpeg",.85);
+    customThumbUrl=thumbUrlOf(c);
     selected={kind:"custom",name:"我的照片"};
     sourceCanvas.getContext("2d").drawImage(c,0,0);renderFront();syncThumbs();unflip();saveDraft();
     URL.revokeObjectURL(url);toast("照片放好了，翻到背面写信吧")};
@@ -1381,9 +1411,10 @@ function finalColor(p,base){
   return base;
 }
 function samplePhotoColors(){
-  var ctx=sampleCanvas.getContext("2d");
-  ctx.drawImage(sourceCanvas,0,0,GRID_X,GRID_Y);
-  var data=ctx.getImageData(0,0,GRID_X,GRID_Y).data,cells=[];
+  /* fragment colours are read straight off the pixel grid the
+     postcard showed, so the shreds match the picture exactly */
+  var data=refreshPixelCanvas().getContext("2d")
+    .getImageData(0,0,GRID_X,GRID_Y).data,cells=[];
   for(var i=0;i<GRID_X*GRID_Y;i++)
     cells.push([data[i*4],data[i*4+1],data[i*4+2]]);
   return cells;
@@ -1614,7 +1645,7 @@ function setupIntroEnvelope(){
   var v=letterValues();
   $("envTo").textContent="致："+v.to;
   $("envFrom").textContent=v.from+" 寄";
-  try{$("envPaperImg").src=sourceCanvas.toDataURL("image/jpeg",.88)}catch(e){}
+  updateEnvPaper();
 }
 function makeOwn(){
   /* recipient becomes the sender: draft saving (blocked while
@@ -2617,11 +2648,7 @@ function restoreDraft(){
       decodeSharePhoto(draft.px,function(canvas){
         if(!canvas||token2!==photoToken)return;
         customSource=canvas;
-        if(!customThumbUrl){
-          var t=document.createElement("canvas");t.width=94;t.height=125;
-          t.getContext("2d").drawImage(canvas,0,0,94,125);
-          customThumbUrl=t.toDataURL("image/jpeg",.85);
-        }
+        if(!customThumbUrl)customThumbUrl=thumbUrlOf(canvas);
         syncThumbs();
       });
     }
@@ -2765,7 +2792,8 @@ function openSharedLetter(){
 }
 /* A letter baked into the file itself (the #embeddedLetter JSON):
    opening the file goes straight to the recipient flow, and the
-   postcard front shows the embedded photo at full resolution --
+   postcard front shows the embedded photo as pixel art (the
+   same 90x120 grid as every other photo) --
    this is the offline-file path, where no link-length limit
    applies. A #t= share link takes priority over the embedded
    letter; with neither, the page is the usual composer. */
